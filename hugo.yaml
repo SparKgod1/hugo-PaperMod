@@ -1,0 +1,52 @@
+baseURL: https://www.sparkgod.cn/
+title: SparkGod
+defaultContentLanguage: zh
+languages:
+  zh:
+    locale: zh-CN
+    label: 简体中文
+hasCJKLanguage: true
+timeZone: Asia/Shanghai
+enableRobotsTXT: true
+
+taxonomies:
+  tag: tags
+outputs:
+  home: [HTML, RSS, JSON]
+markup:
+  highlight:
+    noClasses: false
+
+params:
+  author: SparkGod
+  description: SparkGod 的个人博客，记录读论文、写代码和做项目时遇到的问题与解法。
+  mainSections: [posts]
+  defaultTheme: auto
+  DateFormat: 2006年1月2日
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowFullTextinRSS: true
+  ShowRssButtonInSectionTermList: true
+  assets:
+    favicon: /spark.svg
+  homeInfoParams:
+    Title: 👋 你好，我是 SparkGod
+    Content: 在这里，我把读论文、写代码和做项目时遇到的问题，整理成一篇篇笔记。
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: https://github.com/SparKgod1
+    - name: rss
+      title: 订阅 RSS
+      url: /index.xml
+  footer:
+    text: '[赣ICP备2026025880号-1](https://beian.miit.gov.cn/)'
+
+menus:
+  main:
+    - {name: 文章, url: /, weight: 10}
+    - {name: 归档, url: /archives/, weight: 20}
+    - {name: 搜索, url: /search/, weight: 30}
+    - {name: 标签, url: /tags/, weight: 40}
+    - {name: 关于, url: /about/, weight: 50}

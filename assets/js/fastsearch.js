@@ -3,6 +3,7 @@ import * as params from '@params';
 const input = document.getElementById('searchInput');
 const list = document.getElementById('searchResults');
 const box = document.getElementById('searchbox');
+const searchStatus = document.getElementById('searchStatus');
 
 // Config lives in params.search; legacy params.fuseOpts `keys`, `limit` and
 // `isCaseSensitive` are still honoured, other Fuse options are ignored.
@@ -168,11 +169,14 @@ const render = (results) => {
 const update = () => {
     if (!docs) return;
     const query = input.value.trim();
-    render(query ? search(query) : []);
+    const matches = query ? search(query) : [];
+    render(matches);
+    searchStatus.textContent = query && !matches.length ? '没有找到相关文章，试试其他关键词。' : '';
 };
 
 const reset = () => {
     input.value = '';
+    if (docs) searchStatus.textContent = '';
     list.replaceChildren();
     input.focus();
 };
@@ -191,7 +195,7 @@ const loadIndex = async () => {
         if (!response.ok) throw new Error(`Search index load failed: ${response.status}`);
 
         const data = await response.json();
-        if (!Array.isArray(data)) return;
+        if (!Array.isArray(data)) throw new Error('Invalid search index');
 
         docs = data.map((item) => {
             const fields = keys.map((k) => norm(item[k]));
@@ -200,6 +204,7 @@ const loadIndex = async () => {
         });
         update(); // pick up anything typed while the index was loading
     } catch (error) {
+        searchStatus.textContent = '搜索暂时不可用，请刷新页面或到归档中查找。';
         console.error(error);
     }
 };

@@ -22,8 +22,9 @@
 
 <div id="searchbox" class="searchbox">
     <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default (printf "%s ↵" .Title) }}"
-        aria-label="search" type="search" autocomplete="off" maxlength="64">
-    <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
+        aria-label="搜索文章" type="search" autocomplete="off" maxlength="64">
+    <p id="searchStatus" class="search-status" role="status"></p>
+    <ul id="searchResults" class="searchResults" aria-label="搜索结果"></ul>
 </div>
 
 {{- end }}{{/* end main */}}

@@ -1,4 +1,21 @@
-# Hugo PaperMod
+# SparkGod
+
+[www.sparkgod.cn](https://www.sparkgod.cn/) 的中文博客源码，基于上游 PaperMod 的 Home-Info 布局。主题文件就在仓库根目录，克隆后即可构建，无需额外拉取子模块。
+
+## 写作与预览
+
+1. 安装 [Hugo 0.163.3](https://github.com/gohugoio/hugo/releases/tag/v0.163.3) 或兼容版本。进入仓库根目录。
+2. 在 `content/posts/` 新建 Markdown 文件，参考 [welcome.md](content/posts/welcome.md) 的标题、日期、标签和摘要。文件名决定文章地址。未完成的文章请设置 `draft: true` 并留在本地，公开仓库里的文件任何人都可阅读。
+3. 运行 `hugo server -D`，打开终端显示的本地地址。发布前移除草稿标记，并核对日期及时区。
+4. 运行 `hugo --minify --panicOnWarning`。仅将生成的 `public/` 内容发布到网站，勿覆盖同域其他项目。Git 提交与网站发布是两个独立步骤。
+
+[hugo.yaml](hugo.yaml) 管理站名、首页介绍、社交链接、菜单和备案信息。可在 [about.md](content/about.md) 修改关于页，在 [sparkgod.css](assets/css/extended/sparkgod.css) 调整中文排版。归档、标签、搜索索引和 RSS 由 Hugo 在构建时生成。
+
+## 上游主题
+
+下面保留 PaperMod 的项目说明和 [MIT 许可](LICENSE)。上游示例站点及其工作流使用单独的 `exampleSite` 分支，与本站发布无关。
+
+## Hugo PaperMod
 
 **A fast, clean, and responsive theme for [Hugo](https://gohugo.io/).**
 
